@@ -1,0 +1,65 @@
+import Lake
+import Lean.Elab.Import
+open Lake DSL
+
+package Physics where
+  leanOptions := #[⟨`warningAsError, true⟩]
+
+require mathlib from git
+  "https://github.com/leanprover-community/mathlib4.git" @ "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+lean_lib Physics where
+  globs := #[.submodules `Physics]
+
+@[default_target] lean_lib Determination
+@[default_target] lean_lib Limits
+@[default_target] lean_lib Derivations
+@[default_target] lean_lib Reflection where
+  globs := #[.submodules `Reflection]
+lean_lib Formulation
+lean_lib Bridge where
+  globs := #[.submodules `Bridge]
+@[default_target] lean_lib Solution
+
+/-- The sorted list of Mathlib modules that the proof sources import directly, read with Lean's own
+header parser. It fails on a malformed header and on an import that proof sources may not have, such
+as a module of `Lean` or `Lake`. -/
+private def proofImports : IO (Array String) := do
+  let mut names : Array String := #[]
+  let roots := #["Determination", "Limits", "Derivations", "Solution", "Formulation"]
+  let files := (← System.FilePath.walkDir "Physics") ++ (← System.FilePath.walkDir "Bridge") ++
+    (← System.FilePath.walkDir "Reflection") ++ (← System.FilePath.walkDir "Derivations") ++
+    roots.map (fun name => System.FilePath.mk (name ++ ".lean"))
+  for f in files do
+    if f.extension != some "lean" then continue
+    let (imports,_,msgs) ← Lean.Elab.parseImports (← IO.FS.readFile f) (some f.toString)
+    if msgs.hasErrors then throw <| IO.userError s!"Malformed import header in {f}"
+    for i in imports do
+      if (`Challenge).isPrefixOf i.module then
+        throw <| IO.userError s!"Challenge import in proof source {f}"
+      if (`Lean).isPrefixOf i.module || (`Lake).isPrefixOf i.module then
+        throw <| IO.userError s!"Tooling import in {f}"
+      if (`Mathlib).isPrefixOf i.module && !names.contains i.module.toString then
+        names := names.push i.module.toString
+  if names.isEmpty then throw <| IO.userError "No Mathlib imports"
+  return names.qsort (· < ·)
+
+/-- Optional first-run acceleration with the official Mathlib cache. -/
+script cacheDeps do
+  let names ← proofImports
+  IO.println s!"Preparing {names.size} direct Mathlib imports"
+  let child ← IO.Process.spawn {cmd := "lake", args := #["exe", "cache", "get"] ++ names}
+  child.wait
+
+/-- Build and replay every proof module. The two consumers are separate from the library. -/
+script verify do
+  discard proofImports
+  for args in #[
+      #["--rehash", "build", "+Solution:olean", "+Derivations:olean", "+Limits:olean",
+        "+Reflection.Consolidation:olean"],
+      #["env", "lean", "-j1", "-DwarningAsError=true", "Checks.lean"],
+      #["env", "lean", "-j1", "-DwarningAsError=true", "--run", "Replay.lean"]] do
+    let child ← IO.Process.spawn {cmd := "lake", args}
+    let code ← child.wait
+    if code != 0 then return code
+  return 0
