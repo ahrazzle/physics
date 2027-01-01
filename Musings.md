@@ -60,7 +60,7 @@ Take a consistent inference and ask two questions about it.
 
 Write yes as $+1$ and no as $-1$. Take all strings of a given length, each counted once. Pick two different positions, multiply their signs and average over the strings.
 
-Then reverse the first of those two signs in every string. You have the same collection of strings in a different order, and every product has changed sign. The average is its own negative, so it is zero. Pick the same position twice and the average is one. Together these averages form the [identity matrix](Physics/Frame/Configuration.lean#L264-L277).
+Then reverse the first of those two signs in every string. You have the same collection of strings in a different order, and every product has changed sign. The average is its own negative, so it is zero. Pick the same position twice and the average is one. Together these averages form the [identity matrix](Physics/Frame/Configuration.lean#L263-L281).
 
 With a real number $x_i$ at each position, the same calculation gives
 
@@ -80,7 +80,7 @@ An equation might be satisfied by every field, or by none. In the main version o
 
 The comparison used in four dimensions can be written [in the same form in every positive dimension](Derivations/FourDimensions.lean#L54-L66). [Only in four](Derivations/FourDimensions.lean#L898-L900) do the equations agree on one vacuum set containing a field whose curvature goes beyond the constant-curvature form. The same is true of the [explicit responses](Derivations/FourDimensions.lean#L902-L904) alone. Both results hold at every real scale. With that comparison in the six steps, [the solution is the same](Derivations/Corollaries.lean#L315-L320).
 
-Below four, the common solutions have the constant-curvature form at each point. Above four there is room for another curvature term. The equations with and without it [disagree on a specific field](Derivations/FourDimensions.lean#L572-L603). In four the permitted equations all agree on Einstein’s equation, $R_{\mu\nu}=3H^2g_{\mu\nu}$. I find that rather beautiful.
+Below four, the common solutions have the constant-curvature form at each point. Above four there is room for another curvature term. The equations with and without it [disagree on a specific field](Derivations/FourDimensions.lean#L572-L603). In four the permitted equations at scale $H$ all agree on Einstein’s equation, $R_{\mu\nu}=3H^2g_{\mu\nu}$. I find that rather beautiful.
 
 ## Freedom within the law
 
@@ -92,7 +92,7 @@ A fermion mode can only be empty or hold one fermion. This is the [exclusion pri
 
 Every system with a consistent inference gives [the same law](Solution.lean#L14-L18). We make consistent inferences here in our universe. My proposal is that the quantities in this law describe what we measure.
 
-One of these is the temperature of the vacuum. A freely falling observer in the de Sitter vacuum sees a [thermal spectrum](https://doi.org/10.1103/PhysRevD.15.2738). The [holomorphic continuation and heat balance of the vacuum correlation](Physics/Cascade/FreeFall.lean#L376-L385) give the temperature $T=H/(2\pi)$ for $H>0$. The [geometry](Physics/Cascade/Geometry.lean#L22-L28) gives the cosmological constant $\Lambda=3H^2$. Eliminating $H$ relates the two.
+One of these is the temperature of the vacuum. A freely falling observer in the de Sitter vacuum sees a [thermal spectrum](https://doi.org/10.1103/PhysRevD.15.2738). The [holomorphic continuation and heat balance of the vacuum correlation](Physics/Cascade/FreeFall.lean#L372-L385) give the temperature $T=H/(2\pi)$ for $H>0$. The [geometry](Physics/Cascade/Geometry.lean#L22-L28) gives the cosmological constant $\Lambda=3H^2$. Eliminating $H$ relates the two.
 
 $$
 \frac{\Lambda}{T^2}=12\pi^2.
@@ -115,9 +115,9 @@ I’d compare six consequences with experiments and observations. All six are es
 
 ## Information lost on the way to geometry
 
-In this law the metric is an output. The [second corollary](Physics/Cascade/Equations.lean#L275-L282) fixes a pairing. The [local geometry](Physics/Frame/Geometry.lean#L16-L19) is a frame and a connection at each event, and the metric is [computed from the frame](Derivations/ObserverMetric.lean#L20) afterwards. Each step below leaves something out.
+In this law the metric is an output. The [second corollary](Derivations/Corollaries.lean#L36-L38) fixes a pairing. The [local geometry](Physics/Frame/Geometry.lean#L16-L19) is a frame and a connection at each event, and the metric is [computed from the frame](Derivations/ObserverMetric.lean#L20) afterwards. Each map below leaves something out. The [eight modes](Physics/Cascade/EightCurrent.lean#L352-L353) are the two modes of frequency $-3/2$ and the six of frequency $-5/2$ of the Weyl field on the unit three-sphere.
 
-| Step | Information lost | Recovery |
+| Map | Information lost | Recovery |
 | --- | --- | --- |
 | The matrix of eight modes to its currents | [9 of 64 coordinates](Determination.lean#L793-L795) remain hidden even after [fourteen events](Derivations/FourteenEvents.lean#L202-L206) recover all 55 that currents can show | [First derivatives of one field factor](Derivations/Moments.lean#L161-L164), or [nine measurements after a pulse](Determination.lean#L807-L810) |
 | The motion $D$ of the modes to its square | [The sign of each frequency](Physics/Cascade/Consequences.lean#L232-L237) | $D$ itself |

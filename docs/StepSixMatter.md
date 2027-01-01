@@ -1,4 +1,4 @@
-# A uniform limit fixes the matter correction in step 6
+# A uniform limit fixes the matter correction in an extension of step 6
 
 On the moving lift of two adjacent modes, let $E$ be the energy an observer measures and $c$ the correction to the timelike Ricci measurement. If $c$ tends to zero with $E$ uniformly over events and observers, then $c=E$ at every energy. On this family the uniform limit is equivalent to the [sourced equation with unit coupling](../Derivations/StepSixMatter.lean#L308-L319).
 

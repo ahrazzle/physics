@@ -34,7 +34,7 @@
 | Curvature evolution | [CurvatureJet](CurvatureJet.lean) · [CurvatureTransport](CurvatureTransport.lean) · [CurvatureDynamics](CurvatureDynamics.lean) · [BianchiEvolution](BianchiEvolution.lean) · [HiddenConnection](HiddenConnection.lean) · [HiddenTransport](HiddenTransport.lean) |
 | Propagation of gravitational waves | [WaveSymbol](WaveSymbol.lean) · [Polarization](Polarization.lean) · [VacuumWave](VacuumWave.lean) |
 | Curvature and sources | [FixedLambda](FixedLambda.lean) · [Backreaction](Backreaction.lean) · [GravityFlow](GravityFlow.lean) · [MetricTime](MetricTime.lean) · [FrameTrace](FrameTrace.lean) · [ScaleRigidity](ScaleRigidity.lean) |
-| The matter correction in step 6 | [StepSixAlgebra](StepSixAlgebra.lean) · [StepSixMatter](StepSixMatter.lean) |
+| The matter correction in an extension of step 6 | [StepSixAlgebra](StepSixAlgebra.lean) · [StepSixMatter](StepSixMatter.lean) |
 | The source of the radius | [QuantumSource](QuantumSource.lean) · [SourceEvolution](SourceEvolution.lean) · [InverseSource](InverseSource.lean) |
 | Temperature dependence of the source | [ThermalProbe](ThermalProbe.lean) · [ThermalSource](ThermalSource.lean) · [ThermalGeometry](ThermalGeometry.lean) |
 

@@ -8,7 +8,7 @@ For Lean’s own logic, [“True, therefore True”](#a-consistent-inference-in-
 
 ![The steps from a consistent inference to the common law, with seven subjects the proofs cover](docs/figures/cascade.png)
 
-The [full map with Lean names](docs/figures/law-of-physics.png) shows where each subject comes from and how the same curvature scale enters the equations. The [Cauchy equation evaluated at the scale itself](Determination.lean#L846-L853) requires $H\ne0$. The [law over all real scales](Determination.lean#L862-L865) also covers $H=0$.
+The [full map with Lean names](docs/figures/law-of-physics.png) shows where each subject comes from and how the same curvature scale enters the equations. The [spinor equation evaluated at the scale itself](Determination.lean#L846-L853) requires $H\ne0$. The [law over all real scales](Determination.lean#L862-L865) also covers $H=0$.
 
 ## Results by subject
 
@@ -33,7 +33,7 @@ An [inference system](Physics/Inference/Context.lean#L13-L29) $S$ has contexts a
 
 ### A consistent inference in Lean
 
-In Lean, take propositions as both contexts and sentences. Consistency of `p` means `¬(p → False)`, and `p` entails `q` when `p → q`. Lean proves “True, therefore True” by the identity function, with zero axioms. Here $\mathrm{MU}$ says exactly that `True` does not entail `False`. It comes before all of Lean’s axioms, and the proofs below use none of them. If Lean could also prove `True → False`, it would prove every statement.
+In Lean, take propositions as both contexts and sentences. Consistency of `p` means `¬(p → False)`, and `p` entails `q` when `p → q`. Lean proves “True, therefore True” by the identity function, with zero axioms. Here $\mathrm{MU}$ says exactly that `True` does not entail `False`. It comes before all of Lean’s axioms, and the proofs of `premise` and `same` below use none of them. If Lean could also prove `True → False`, it would prove every statement.
 
 ```lean
 import Determination
@@ -131,7 +131,7 @@ Thus [restoring step 1](Derivations/Entries.lean#L347-L364) gives exactly one co
 
 ### Recovery from later entries
 
-[Steps 4–6](Derivations/Entries.lean#L186-L194) already constrain the earlier entries. Step 6 requires a geometry and a scalar field correlation. Step 4 supplies a geometry only in dimension four, where the vacuum set is unique. Step 5 admits a correlation exactly for [the reflection of axis zero](Derivations/Corollaries.lean#L191-L200), the direction with equal entries on all five labels. The [lifts in step 6](Physics/Cascade/Equations.lean#L901-L907) encode the boosts of the determined pair by their columns.
+[Steps 4–6](Derivations/Entries.lean#L186-L194) already fix the dimension and the reflection in entry 3. Step 6 requires a geometry and a scalar field correlation. Step 4 supplies a geometry only in dimension four, where the vacuum set is unique. Step 5 admits a correlation exactly for [the reflection of axis zero](Derivations/Corollaries.lean#L191-L200), the direction with equal entries on all five labels. The [lifts in step 6](Physics/Cascade/Equations.lean#L901-L907) encode the boosts of the determined pair by their columns.
 
 With the reflection fixed by step 5, require the proposed boosts, with a factor of $i$ on axis zero, to lie in $\mathfrak{so}(5,\mathbb C)$ and preserve that correlation, with the proposed planes given by their commutators. The [five-label pairing matrix is then $cI$](Derivations/PairReturn.lean#L105-L115), and the [proposed planes are $c^2$ times those of entry 6](Derivations/PairReturn.lean#L48-L52). [Equality of the planes](Derivations/PairReturn.lean#L130-L134) leaves $c=\pm1$. The [time component $g_{00}=-1$](Derivations/PairReturn.lean#L118-L125) fixes $c=1$.
 
@@ -153,7 +153,7 @@ The law includes a family of geometries. At a fixed scale, the [frame, connectio
 
 ## The law itself
 
-A **table** records the six entries at one scale. A **configuration** consists of a label count, a pairing and reflection, a scalar field correlation, a commutator coefficient, ordered planes, a local geometry, a report and a thermal profile. The **law** specifies [exactly which configurations occur](Determination.lean#L53-L65) at each scale.
+A **table** records the six entries at one scale. A **configuration** consists of a label count, a pairing and reflection, a scalar field correlation, a commutator coefficient, ordered planes, a local geometry, a report (an evolution, a state of the quantum field and its occupation measurements) and a thermal profile (an evolution of the field algebra and a state at each positive temperature). The **law** specifies [exactly which configurations occur](Determination.lean#L53-L65) at each scale.
 
 At each scale $H$ the [law](Physics/Cascade/Equations.lean#L825-L829) has seven entries in `atScale` and an eighth, `resolved`, for evolution and equilibrium.
 
@@ -209,7 +209,7 @@ flowchart TD
     H ----> K["Eight modes from<br/>first-order data"]
     H ----> R["Sourced spin equation<br/>↔ Maxwell’s equations"]
     K --> M["Occupation patterns<br/>and quadratic operators"]
-    K --> L["First marked return<br/>The five and the three"]
+    K --> L["First return<br/>The five and the three"]
     K --> J1["Current histories<br/>55 coordinates"]
     M --> O["Clock and<br/>occupation grades"]
     L --> O
@@ -263,7 +263,7 @@ For a system with at least two distinct consistent inferences, equal weights are
 
 Unequal weights can change the pairing while preserving the reflection. For quadratic loss, let the real weights sum to one and be invariant under permutations of the positions. The products of signs at different positions have [one common average](Derivations/Alike.lean#L21-L30) $r$. In width $n=d+3$, the [score equations for this comparison](Derivations/Alike.lean#L119-L124) give a pair exactly when $r\ne 1$ and $1+(n-1)r\ne0$. Its matrix has diagonal $1$ and off-diagonal $r$. The shift remains $1/n$ and the reflection stays fixed. Entry 3 carries the pairing forward, while [entries 4–6 use only the reflection](Derivations/Alike.lean#L144-L151).
 
-The occupation probabilities recover the same weights at high temperature. For any $n=d+3$ distinct modes, as inverse temperature decreases to zero each occupation pattern has [limiting probability $2^{-n}$](Derivations/PairReturn.lean#L159-L166). This is the weight in entry 2.
+The occupation probabilities recover the same weights at high temperature. For any $n=d+3$ distinct modes, as inverse temperature decreases to zero each occupation pattern has [limiting probability $2^{-n}$](Derivations/PairReturn.lean#L159-L166). This is the weight in step 2.
 
 ### 3. Four dimensions and five labels
 
@@ -309,7 +309,7 @@ $$
 
 Among the initial segments of the negative modes, the [eight Weyl modes](Physics/Cascade/Affine.lean#L413) give the [unique cutoff](Physics/Cascade/Affine.lean#L918-L922) at which the field value and its three frame derivatives at one point can be chosen freely and determine the field. Above width four, the score reflection [preserves the lattice](Reflection/Return.lean#L22-L29) of integer vectors with entries of equal parity and total divisible by four [only at width eight](Reflection/Return.lean#L94). A value and $r$ derivatives with $m$ components each have width $(r+1)m$. For $r,m\ge2$ this means [$r=3$ and $m=2$](Reflection/Return.lean#L104-L106). The eight split into **the five and the three**. At a point $z\in\mathbb C^2$ of the unit three-sphere, the field value depends only on the projection of the five amplitudes onto a plane. Evolution for time $t$ together with the rotation $z\mapsto e^{-it}z$ keeps this plane fixed. The [first return of the five amplitudes](Physics/Cascade/Clocks.lean#L71-L78) occurs at $t=4\pi/3$. The three acquire the phase [$(-1+i\sqrt{3})/2$](Physics/Cascade/Occupation.lean#L729).
 
-The coefficient matrix of the eight modes has 64 complex entries. Complete current histories determine [55 independent coordinates](Physics/Cascade/EightCurrent.lean#L440-L449). [Fourteen events](Derivations/FourteenEvents.lean#L178-L205), each a phase and a point of the unit three-sphere, suffice. Each event supplies four complex numbers, so thirteen events can reveal at most 52 coordinates. [Fourteen is minimal](Derivations/FourteenEvents.lean#L202-L206).
+The coefficient matrix of the eight modes has 64 complex entries. Complete current histories determine [55 independent coordinates](Physics/Cascade/EightCurrent.lean#L440-L449). [Fourteen events](Derivations/FourteenEvents.lean#L183-L187), each a phase and a point of the unit three-sphere, suffice. Each event supplies four complex numbers, so thirteen events can reveal at most 52 coordinates. [Fourteen is minimal](Derivations/FourteenEvents.lean#L202-L206).
 
 The matrices with zero density and current at every event form a nine-dimensional space **hidden from the currents**. Each such matrix has the form [`K(D)` for a unique three-by-three matrix `D`](Determination.lean#L793-L795).
 
@@ -329,9 +329,9 @@ The field of the neutral part, the net charge and [nine measurements after one q
 
 ### Charges and families
 
-The [240 roots of the $E_8$ lattice](Physics/Cascade/Consequences.lean#L189-L193) comprise [112 two-slot weights and 128 even occupation patterns](Physics/Cascade/Clocks.lean#L154-L162). The clock picks out [three levels of 27](Physics/Cascade/Clocks.lean#L225-L231) at $-5,1,4$, the values equal to $1$ modulo $3$. The negatives of these 81 roots lie at $5,-1,-4$ and have the opposite weights.
+The [240 roots of the $E_8$ lattice](Physics/Cascade/Consequences.lean#L189-L193) comprise [112 two-slot weights and 128 even occupation patterns](Physics/Cascade/Clocks.lean#L154-L162). The **clock** of a root is the sum of its eight coordinates, [each multiplied by the energy of its mode](Physics/Cascade/Clocks.lean#L234-L235), $5/2$ or $3/2$. It picks out [three levels of 27](Physics/Cascade/Clocks.lean#L225-L231) at $-5,1,4$, the values equal to $1$ modulo $3$. The negatives of these 81 roots lie at $5,-1,-4$ and have the opposite weights.
 
-There are 15 matrix units from the three to the five. For each of the six matchings, the [signed exchange](Physics/Cascade/EightBridge.lean) maps these units onto the 15 inputs of the neutral pairing. The 270 cubic triples split as $90+60+60+60$. The [signed action](Physics/Cascade/SignedAction.lean) on the [51 kernel coordinates](Physics/Cascade/Kernel.lean) gives [three families and six singlets](Determination.lean#L745-L750) with weights after the exchange $3(\mathbf{10}\oplus\overline{\mathbf{5}})\oplus6\mathbf{1}$. The [count of three](Physics/Cascade/Occupation.lean#L691-L696) uses [a charge rule modulo three and a connected, cyclic, weight-conserving coupling of uniform strength](Physics/Cascade/Occupation.lean#L420-L443).
+There are 15 matrix units from the three to the five. A **matching** assigns the three levels to the three complementary modes, one each, so there are six. Each matching has two neutral roots. Its **neutral pairing** [joins two of the 81 roots](Physics/Cascade/Roots.lean#L559-L562) when they and one of the neutral roots sum to zero. For each matching, the [signed exchange](Physics/Cascade/EightBridge.lean) maps the 15 units onto the 15 inputs of this pairing. Take one root from each level. [Exactly 270 such triples](Determination.lean#L751-L754) sum to zero. By weak weight they split as $90+60+60+60$. The [signed action](Physics/Cascade/SignedAction.lean) on the [51 kernel coordinates](Physics/Cascade/Kernel.lean) gives [three families and six singlets](Determination.lean#L745-L750) with weights after the exchange $3(\mathbf{10}\oplus\overline{\mathbf{5}})\oplus6\mathbf{1}$. The [count of three](Physics/Cascade/Occupation.lean#L691-L696) uses [a charge rule modulo three and a connected, cyclic, weight-conserving coupling of uniform strength](Physics/Cascade/Occupation.lean#L420-L443).
 
 For each matching, the neutral pairing joins each of five roots at level $1$ to one root at level $4$ and one at level $-5$. On either root of [such a pair](Physics/Cascade/Pairing.lean#L767-L783) let $\widehat K$ be the sum of the clock levels before and after the exchange. Its values $(-1,-1,-1,0,0)$ give the hypercharge after the exchange through $6Y=-5\widehat K-3$.
 
@@ -408,7 +408,7 @@ S.MU ↔ ∃! y, Physics.Entailment.run S y ∧ Physics.Derived y.2
 
 At every scale, each solution supplies [two modes whose gaps differ by one](Derivations/BeforeReading.lean#L72-L88). Their transition probability sets the [spatial scale of the frame](Derivations/GravityFlow.lean#L243-L250). Its [derivative at two time scales](Derivations/BeforeReading.lean#L52-L55) gives the squared gauge and doublet profiles.
 
-[Reconstruction of the radius](docs/QuantumSource.md) starts with an arbitrary positive radius. For a moving signal, the closed FLRW form of the diagonal Ricci tensor and the sourced Einstein equation with unit magnetic stress select $q^2$ from nonzero constant combinations of $q$ and $q^2$. With coefficient one on the square, [the equation recovers the radius](Derivations/InverseSource.lean#L92-L95) from $a^{-2}=q$. The same [regular cylinder](Derivations/InverseSource.lean#L103-L109) works at every positive temperature.
+[Reconstruction of the radius](docs/QuantumSource.md) starts with an arbitrary positive radius $a$. Write $q$ for the transition probability above. For a moving signal, the closed FLRW form of the diagonal Ricci tensor and the sourced Einstein equation with unit magnetic stress select $q^2$ from nonzero constant combinations of $q$ and $q^2$. With coefficient one on the square, [the equation recovers the radius](Derivations/InverseSource.lean#L92-L95) from $a^{-2}=q$. The same [regular cylinder](Derivations/InverseSource.lean#L103-L109) works at every positive temperature.
 
 | Topic | Result | Scope |
 | --- | --- | --- |
@@ -420,7 +420,7 @@ At every scale, each solution supplies [two modes whose gaps differ by one](Deri
 
 ### Matter and the timelike measurement
 
-A curvature determines a [Hermitian matrix hidden from the currents](Derivations/Backreaction.lean#L94-L102). For the source defined by first moments of such a matrix, the [sourced equation at a point](Derivations/Backreaction.lean#L84-L89) fixes this matrix and the scalar curvature. The [unit static cylinder](Derivations/Backreaction.lean#L181-L208) realizes an exact example.
+A curvature determines a [Hermitian matrix hidden from the currents](Derivations/MatterDuality.lean#L94-L97). For the source defined by first moments of such a matrix, the [sourced equation at a point](Derivations/Backreaction.lean#L84-L89) fixes this matrix and the scalar curvature. The [unit static cylinder](Derivations/Backreaction.lean#L181-L208) realizes an exact example.
 
 On the [moving lift of two adjacent modes](Derivations/GravityFlow.lean#L642-L648), an extension of step 6 keeps its operator relations and subtracts a correction from the timelike Ricci measurement. For a fixed timelike Ricci measurement $X$ and scale $k$, [the correction is $c=X+3k^2$](Derivations/StepSixMatter.lean#L47-L50). At one event, [every value of $c$ occurs](Derivations/StepSixMatter.lean#L81-L87) as the algebraic curvature varies with the recovered matrix and all relative observer measurements held fixed.
 
