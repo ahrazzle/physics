@@ -5,9 +5,9 @@ public import Derivations.Coherence
 @[expose] public section
 
 /-! Among the nonconstant real affine observations of a single oriented unit beat in the free-fall
-chart, `classify` determines those that satisfy the cubic equation `Residual = 0` at all times, for
-`H ≠ 0` and `0 < B`. Neither an envelope nor its two scales is assumed. The forward direction of the
-proof uses the equation at seven times only. -/
+chart, `signed_clock` determines those that satisfy the cubic equation `Residual = 0` at all times, for
+`H ≠ 0` and either sign of `B`. Neither an envelope nor its two scales is assumed. The forward
+direction uses the equation at seven times only. -/
 namespace Physics.ClockProjection
 noncomputable section
 open Foundation.Root Coherence FieldTheory.Vacuum.WeylBasis RotatedTransport
@@ -91,9 +91,18 @@ def Residual (H L B c a b x y : ℝ) :=
   let z := c+a*x+b*y
   second H a b x y - L*z + B*z^3
 
-theorem classify {H L B c a b : ℝ} (n : H ≠ 0) (pos : 0 < B) (motion : a ≠ 0 ∨ b ≠ 0) :
+/-- One of the interpolation points, with its time made explicit. -/
+theorem rational_quadrature {H : ℝ} (n : H ≠ 0) :
+    X H (Real.log 2 / H) = 4/5 ∧ Y H (Real.log 2 / H) = 3/5 := by
+  rw [X,Y,(Settling.clock H _).1,(Settling.clock H _).2,
+    show H * (Real.log 2 / H) = Real.log 2 by field_simp,Real.cosh_eq,Real.sinh_eq,Real.exp_neg,Real.exp_log (by norm_num)]
+  norm_num
+
+/-- Complete the classification for either sign of the cubic term. -/
+theorem signed_clock {H L B c a b : ℝ} (n : H ≠ 0) (motion : a ≠ 0 ∨ b ≠ 0) :
     (∀ t, Residual H L B c a b (X H t) (Y H t) = 0) ↔
-    c = 0 ∧ b = 0 ∧ H^2 = L ∧ B*a^2 = 2*L := by
+      (c = 0 ∧ b = 0 ∧ H^2 = L ∧ B*a^2 = 2*L) ∨
+      (c = 0 ∧ a = 0 ∧ L = -2*H^2 ∧ B*b^2 = L) := by
   constructor
   · intro all
     have g := interpolation (c*(B*c^2+3*B*b^2-L)) ((H^2-L+3*B*c^2+3*B*b^2)*a)
@@ -105,29 +114,65 @@ theorem classify {H L B c a b : ℝ} (n : H ≠ 0) (pos : 0 < B) (motion : a ≠
         simp only [Residual,second] at e
         linear_combination e - (B*b^2*(3*c+3*a*X H t+b*Y H t))*q)
     obtain ⟨e,f,u,v⟩ := g
-    have s : 0 < a^2+b^2 := by rcases motion with m|m <;> positivity
-    have k : b = 0 := by
-      by_contra bn
-      have prod : a * (2*B*b*(a^2+b^2)) = 0 := by linear_combination a*v-b*u
-      have az := (mul_eq_zero.mp prod).resolve_right (by positivity)
-      rw [az] at v
-      have h := (mul_eq_zero.mp v).resolve_left bn
-      nlinarith [mul_pos pos (sq_pos_of_ne_zero bn),sq_pos_of_ne_zero n]
-    subst b
-    have na := motion.resolve_right (by simp)
+    by_cases bn : b = 0
+    · left
+      subst b
+      have na := motion.resolve_right (by simp)
+      have nb : B ≠ 0 := by
+        intro h
+        have v := (mul_eq_zero.mp u).resolve_left na
+        rw [h] at v
+        nlinarith [sq_pos_of_ne_zero n]
+      have cz : c = 0 := by
+        rw [zero_pow (by decide : 2 ≠ 0),sub_zero,mul_eq_zero] at f
+        exact (mul_eq_zero.mp (f.resolve_right (by positivity))).resolve_left (by positivity)
+      subst c
+      have m := (mul_eq_zero.mp e).resolve_right na
+      have r := (mul_eq_zero.mp u).resolve_left na
+      norm_num at m r
+      exact ⟨rfl,rfl,by linarith,by linarith⟩
+    right
+    have p := (mul_eq_zero.mp v).resolve_left bn
+    have nb : B ≠ 0 := by
+      intro h
+      rw [h] at p
+      nlinarith [sq_pos_of_ne_zero n]
+    have cross : a * (2*B*b*(a^2+b^2)) = 0 := by linear_combination a*v-b*u
+    have s : 0 < a^2+b^2 := by positivity
+    have az := (mul_eq_zero.mp cross).resolve_right (by positivity)
+    subst a
     have cz : c = 0 := by
-      rw [zero_pow (by decide : 2 ≠ 0),sub_zero,mul_eq_zero] at f
-      exact (mul_eq_zero.mp (f.resolve_right (by positivity))).resolve_left (by positivity)
+      have d : (0:ℝ)^2-b^2 ≠ 0 := by nlinarith [sq_pos_of_ne_zero bn]
+      exact (mul_eq_zero.mp ((mul_eq_zero.mp f).resolve_right d)).resolve_left
+        (mul_ne_zero (by norm_num) nb)
     subst c
-    have m := (mul_eq_zero.mp e).resolve_right na
-    have r := (mul_eq_zero.mp u).resolve_left na
-    norm_num at m r
-    exact ⟨rfl,rfl,by linarith,by linarith⟩
-  · rintro ⟨rfl,rfl,rfl,k⟩ t
-    unfold Residual second
-    dsimp only
-    linear_combination (a*X H t^3)*k
+    obtain ⟨tx,ty⟩ := rational_quadrature n
+    have j := all (Real.log 2 / H)
+    rw [tx,ty] at j
+    simp only [Residual,second] at j
+    have q : b * (B*b^2-L) = 0 := by linear_combination (5/3)*j - (16/25)*b*p
+    have eq := (mul_eq_zero.mp q).resolve_left bn
+    exact ⟨rfl,rfl,by linarith,sub_eq_zero.mp eq⟩
+  · rintro (⟨rfl,rfl,rfl,k⟩|⟨rfl,rfl,rfl,k⟩) t
+    · unfold Residual second
+      dsimp only
+      linear_combination (a*X H t^3)*k
+    · have circle := (quadratures H t).2.2
+      unfold Residual second
+      dsimp only
+      linear_combination (b*Y H t^3)*k - (2*H^2*b*Y H t)*circle
 
+/-- A moving sine solution forces a negative cubic coefficient. -/
+theorem sine_negative {H L B b : ℝ} (n : H ≠ 0) (h : L = -2*H^2) (k : B*b^2 = L) :
+    B < 0 := by
+  by_contra! hn
+  nlinarith [mul_nonneg hn (sq_nonneg b),sq_pos_of_ne_zero n]
+
+theorem classify {H L B c a b : ℝ} (n : H ≠ 0) (pos : 0 < B) (motion : a ≠ 0 ∨ b ≠ 0) :
+    (∀ t, Residual H L B c a b (X H t) (Y H t) = 0) ↔
+    c = 0 ∧ b = 0 ∧ H^2 = L ∧ B*a^2 = 2*L := by
+  rw [signed_clock n motion]
+  exact or_iff_left fun ⟨_,_,h,k⟩ => pos.not_ge (sine_negative n h k).le
 
 universe u v
 variable {L₀ : Type u} {G : Type v} {S : Consequence L₀ G} {y : (ℝ → Trial) × AllScales}
